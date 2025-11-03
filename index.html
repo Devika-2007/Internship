@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>internship</title>
+    <link rel="stylesheet" href="index.css">
+</head>
+<body>
+  <header>
+    <h1>FEDF-PS37: Remote Internship Management and Evaluation</h1>
+    <p>Manage internships, track tasks, and provide mentor feedback</p>
+  </header>
+
+  <!-- Admin Section -->
+  <section>
+    <h2>Admin (Employer) Panel</h2>
+    <p>Post internship opportunities, track intern progress, and provide evaluations.</p>
+
+    <h3>Post Internship</h3>
+    <input type="text" id="title" placeholder="Internship Title">
+    <textarea id="description" rows="3" placeholder="Internship Description"></textarea>
+    <button onclick="postInternship()">Add Internship</button>
+
+    <div class="internship-list" id="adminInternships">
+      <h3>Posted Internships:</h3>
+    </div>
+  </section>
+
+  <!-- User Section -->
+  <section>
+    <h2>User (Student) Panel</h2>
+    <p>Apply for internships, track tasks, and receive feedback from mentors.</p>
+
+    <h3>Apply for Internship</h3>
+    <select id="applySelect">
+      <option value="">-- Select Internship --</option>
+    </select>
+    <input type="text" id="studentName" placeholder="Your Name">
+    <button onclick="applyInternship()">Apply</button>
+
+    <div class="internship-list" id="applications">
+      <h3>Applications Submitted:</h3>
+    </div>
+  </section>
+
+  <script>
+    const internships = [];
+    const applications = [];
+
+    function postInternship() {
+      const title = document.getElementById('title').value.trim();
+      const description = document.getElementById('description').value.trim();
+
+      if (title === "" || description === "") {
+        alert("Please fill in all fields!");
+        return;
+      }
+
+      internships.push({ title, description });
+      updateInternshipList();
+      updateSelectOptions();
+
+      document.getElementById('title').value = "";
+      document.getElementById('description').value = "";
+    }
+
+    function updateInternshipList() {
+      const container = document.getElementById('adminInternships');
+      container.innerHTML = "<h3>Posted Internships:</h3>";
+      internships.forEach((i, index) => {
+        container.innerHTML += `<div class="intern-item"><b>${index + 1}. ${i.title}</b><br>${i.description}</div>`;
+      });
+    }
+
+    function updateSelectOptions() {
+      const select = document.getElementById('applySelect');
+      select.innerHTML = '<option value="">-- Select Internship --</option>';
+      internships.forEach((i) => {
+        const option = document.createElement('option');
+        option.textContent = i.title;
+        select.appendChild(option);
+      });
+    }
+
+    function applyInternship() {
+      const name = document.getElementById('studentName').value.trim();
+      const selected = document.getElementById('applySelect').value;
+
+      if (selected === "" || name === "") {
+        alert("Please select an internship and enter your name!");
+        return;
+      }
+
+      applications.push({ name, selected });
+      updateApplications();
+
+      document.getElementById('studentName').value = "";
+      document.getElementById('applySelect').value = "";
+    }
+
+    function updateApplications() {
+      const container = document.getElementById('applications');
+      container.innerHTML = "<h3>Applications Submitted:</h3>";
+      applications.forEach((a, index) => {
+        container.innerHTML += `<div class="intern-item"><b>${index + 1}. ${a.name}</b> applied for <b>${a.selected}</b></div>`;
+      });
+    }
+  </script>
+</body>
+</html>
